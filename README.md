@@ -19,7 +19,7 @@ A simple and modern Stopwatch Web Application built using HTML, CSS, and JavaScr
 
 ## 📸 Preview
 
-<img width="1920" height="1080" alt="Screenshot (83)" src="https://github.com/user-attachments/assets/aa01e0d2-5354-48c2-8ffb-c7a34d8d197a" />
+<img width="1920" height="1080" alt="Screenshot (85)" src="https://github.com/user-attachments/assets/d3fe95ff-516c-426b-9a48-d47d623a49b8" />
 
 
 ## 📂 Project Structure
