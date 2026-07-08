@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beautiful Stopwatch</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(-45deg,#ff6b6b,#6c5ce7,#00cec9,#feca57);
+    background-size:400% 400%;
+    animation:gradientBG 12s ease infinite;
+}
+
+@keyframes gradientBG{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.stopwatch-container{
+    width:400px;
+    padding:40px;
+    text-align:center;
+    border-radius:25px;
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(15px);
+    border:1px solid rgba(255,255,255,0.2);
+    box-shadow:0 8px 32px rgba(0,0,0,0.3);
+}
+
+h1{
+    color:white;
+    margin-bottom:20px;
+    font-size:2.5rem;
+    text-transform:uppercase;
+    letter-spacing:3px;
+    text-shadow:0 0 15px rgba(255,255,255,0.7);
+}
+
+#display{
+    color:white;
+    font-size:3.5rem;
+    font-weight:bold;
+    margin:25px 0;
+    text-shadow:0 0 20px rgba(255,255,255,0.8);
+}
+
+.buttons{
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
+button{
+    padding:12px 22px;
+    border:none;
+    border-radius:12px;
+    color:white;
+    cursor:pointer;
+    font-size:1rem;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:translateY(-3px);
+}
+
+.start{
+    background:#00c853;
+}
+
+.stop{
+    background:#ff9100;
+}
+
+.reset{
+    background:#ff1744;
+}
+
+.footer{
+    margin-top:20px;
+    color:white;
+    opacity:0.8;
+    font-size:14px;
+}
+</style>
+</head>
+<body>
+
+<div class="stopwatch-container">
+    <h1>Stopwatch</h1>
+
+    <div id="display">00:00:00</div>
+
+    <div class="buttons">
+        <button class="start" onclick="startStopwatch()">Start</button>
+        <button class="stop" onclick="stopStopwatch()">Stop</button>
+        <button class="reset" onclick="resetStopwatch()">Reset</button>
+    </div>
+
+    <div class="footer">
+        Beautiful Stopwatch Timer
+    </div>
+</div>
+
+<script>
+let seconds = 0;
+let minutes = 0;
+let hours = 0;
+let timer = null;
+
+function updateDisplay(){
+    document.getElementById("display").innerHTML =
+        `${String(hours).padStart(2,'0')}:` +
+        `${String(minutes).padStart(2,'0')}:` +
+        `${String(seconds).padStart(2,'0')}`;
+}
+
+function startStopwatch(){
+    if(timer !== null) return;
+
+    timer = setInterval(() => {
+        seconds++;
+
+        if(seconds === 60){
+            seconds = 0;
+            minutes++;
+        }
+
+        if(minutes === 60){
+            minutes = 0;
+            hours++;
+        }
+
+        updateDisplay();
+    }, 1000);
+}
+
+function stopStopwatch(){
+    clearInterval(timer);
+    timer = null;
+}
+
+function resetStopwatch(){
+    clearInterval(timer);
+    timer = null;
+
+    seconds = 0;
+    minutes = 0;
+    hours = 0;
+
+    updateDisplay();
+}
+</script>
+
+</body>
+</html>
