@@ -49,5 +49,5 @@ This project demonstrates:
 ## 👨‍💻 Author
 
 Abhishek Kommu
- GitHub: https://github.com/AbhishekKommu
+ GitHub: https://github.com/AbhishekKommu/STOPWATCH/blob/main/README.md
 
